@@ -65,6 +65,7 @@ class Game:
         self.score = 0
         self.lives = START_LIVES
         self.game_over = False
+        self.bombtimer = -30000
 
     # ---------------- 입력 ----------------
     def handle_events(self):
@@ -86,6 +87,14 @@ class Game:
                     bullet = self.player.shoot()
                     self.bullets.add(bullet)
                     self.all_sprites.add(bullet)
+                elif not self.game_over and event.key == pygame.K_w:
+                    now = pygame.time.get_ticks()
+                    if now - self.bombtimer >= 30000:
+                        for enemy in list(self.enemies):
+                            if enemy.rect.colliderect(self.screen.get_rect()):
+                                enemy.kill()
+                                self.score += SCORE_PER_ENEMY
+                        self.last_bomb = now
                 # TODO(F5): 게임 오버 상태에서 R 키를 누르면 self.reset() 으로 새 판을 시작할 것.
                 elif self.game_over == True and event.key == pygame.K_r:
                     self.reset()
@@ -179,7 +188,7 @@ class Game:
         self.screen.blit(self.dark_shade, (0, 0))
         self.draw_text(TITLE, self.big_font, YELLOW, center=(cx, 150))
         self.screen.blit(self.player.image, self.player.image.get_rect(center=(cx, 270)))
-        controls = ("LEFT / RIGHT : Move", "SPACE : Shoot", "R : Restart", "ESC : Quit")
+        controls = ("LEFT / RIGHT : Move", "SPACE : Shoot", "R : Restart", "ESC : Quit", "W : Bomb")
         for i, line in enumerate(controls):
             self.draw_text(line, self.font, WHITE, center=(cx, 370 + i * 34))
         if pygame.time.get_ticks() // 500 % 2 == 0:  # 0.5초마다 깜빡임
