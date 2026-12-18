@@ -94,7 +94,7 @@ class Game:
                             if enemy.rect.colliderect(self.screen.get_rect()):
                                 enemy.kill()
                                 self.score += SCORE_PER_ENEMY
-                        self.last_bomb = now
+                        self.bombtimer = now
                 # TODO(F5): 게임 오버 상태에서 R 키를 누르면 self.reset() 으로 새 판을 시작할 것.
                 elif self.game_over == True and event.key == pygame.K_r:
                     self.reset()
