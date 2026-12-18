@@ -177,6 +177,7 @@ class Game:
         # self.draw_text(f"Bullets: {len(self.bullets)}", self.font, WHITE, bottomleft=(10, HEIGHT - 10))
         # TODO(F3): 화면 왼쪽 위에 현재 점수를 "SCORE: 120" 형태로 표시할 것.
         self.draw_text(f"SCORE: {self.score}", self.font, WHITE, topleft=(10, 10))
+        self.draw_text("BOMB: O" if pygame.time.get_ticks() - self.bombtimer >= 30000 else "BOMB: X", self.font, WHITE, topleft=(10, 45))
 
         if self.game_over:
             self.draw_game_over()
