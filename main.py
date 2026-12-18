@@ -163,7 +163,7 @@ class Game:
             pygame.display.flip()
             return
         self.all_sprites.draw(self.screen)
-        if self.game_over:
+        if self.game_over or self.paused:
             self.screen.blit(self.dark_shade, (0, 0))  # 게임 오버 글자가 잘 보이게
         self.screen.blit(self.hud_shade, (0, 0))  # 점수·생명 글자 뒤 어두운 띠
         self.draw_text(f"LIVES: {self.lives}", self.font, WHITE, topright=(WIDTH - 10, 10))
